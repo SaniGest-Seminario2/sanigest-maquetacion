@@ -1,0 +1,40 @@
+<section class="page-heading">
+  <div>
+    <h1>Ventas</h1>
+    <p>Consulta las ventas facturadas, independientemente de su cobro.</p>
+  </div>
+</section>
+<div class="cliente-indicadores" id="indicadores-ventas"></div>
+<article class="panel table-panel">
+  <div class="filters">
+    <input
+      id="buscar-venta"
+      type="search"
+      placeholder="Buscar cliente o factura"
+      aria-label="Buscar venta"
+    /><label>Desde <input id="venta-desde" type="date" /></label
+    ><label>Hasta <input id="venta-hasta" type="date" /></label
+    ><select id="venta-condicion" aria-label="Condición de pago">
+      <option value="">Todas las condiciones</option>
+      <option>Contado</option>
+      <option>Crédito</option>
+    </select>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Factura</th>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Condición</th>
+          <th>Total</th>
+          <th>Estado de pago</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="filas-ventas"></tbody>
+    </table>
+  </div>
+</article>
+<article class="panel factura-panel" id="detalle-venta" hidden></article>

@@ -1,0 +1,182 @@
+<section class="page-heading">
+  <div>
+    <h1>Productos y servicios</h1>
+    <p>Administra el catálogo de tu empresa.</p>
+  </div>
+  <button class="primary" id="nuevo-articulo">+ Nuevo artículo</button>
+</section>
+<section id="listado-articulos">
+  <div class="cliente-indicadores" id="indicadores-articulos"></div>
+  <article class="panel table-panel">
+    <div class="filters">
+      <input
+        id="buscar-articulo"
+        type="search"
+        placeholder="Buscar nombre, código o categoría"
+        aria-label="Buscar artículo"
+      /><select id="tipo-articulo" aria-label="Tipo">
+        <option value="">Todos los tipos</option>
+        <option>Producto</option>
+        <option>Servicio</option></select
+      ><select id="stock-articulo" aria-label="Existencias">
+        <option value="">Todas las existencias</option>
+        <option>Disponible</option>
+        <option>Stock bajo</option>
+        <option>Agotado</option></select
+      ><span id="origen-articulos"></span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Artículo</th>
+            <th>Tipo</th>
+            <th>Costo</th>
+            <th>Precio sin ITBIS</th>
+            <th>Stock</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="filas-articulos"></tbody>
+      </table>
+    </div>
+    <footer class="table-footer">
+      Mostrando <span id="cantidad-articulos">0</span> registros
+    </footer>
+  </article>
+</section>
+<article class="panel factura-panel" id="editor-articulo" hidden>
+  <h2 id="titulo-articulo">Nuevo artículo</h2>
+  <form id="form-articulo">
+    <h3>Información general</h3>
+    <div class="form-grid factura-general">
+      <label
+        >Tipo de artículo<select name="tipo">
+          <option>Producto</option>
+          <option>Servicio</option>
+        </select></label
+      ><label>Nombre *<input name="nombre" required /></label
+      ><label>SKU<input name="sku" /></label
+      ><label>Categoría<select name="categoria"></select></label
+      ><label data-fisico>Código de barras<input name="barras" /></label
+      ><label>Unidad de medida<select name="unidad"></select></label>
+    </div>
+    <label class="factura-notas"
+      >Descripción<textarea name="descripcion" rows="3"></textarea>
+    </label>
+    <h3 class="proveedor-seccion">Información financiera</h3>
+    <div class="form-grid factura-general">
+      <label
+        >Costo de adquisición o estimado (RD$)<input
+          name="costo"
+          type="number"
+          min="0"
+          step="0.01"
+          value="0" /></label
+      ><label
+        >Precio de venta sin ITBIS (RD$) *<input
+          name="precio"
+          type="number"
+          min="0"
+          step="0.01"
+          required /></label
+      ><label
+        >ITBIS<select name="itbis">
+          <option value="18">Gravado — 18%</option>
+          <option value="16">Gravado — 16%</option>
+          <option value="0">Exento</option>
+        </select></label
+      ><label>Precio final<output id="precio-final"></output></label>
+    </div>
+    <div class="cliente-indicadores articulo-rentabilidad">
+      <div>
+        <small>Beneficio bruto unitario</small
+        ><strong id="beneficio-articulo"></strong>
+      </div>
+      <div>
+        <small>Margen bruto estimado</small
+        ><strong id="margen-articulo"></strong>
+      </div>
+    </div>
+    <section id="inventario-articulo">
+      <h3 class="proveedor-seccion">Control de inventario</h3>
+      <label class="articulo-check"
+        ><input type="checkbox" name="control" checked /> Controlar
+        existencias</label
+      >
+      <div class="form-grid factura-general" id="campos-stock">
+        <label
+          >Existencia inicial<input
+            name="stock"
+            type="number"
+            min="0"
+            step="any"
+            value="0" /></label
+        ><label
+          >Stock mínimo<input
+            name="minimo"
+            type="number"
+            min="0"
+            step="any"
+            value="5" /></label
+        ><label
+          >Stock máximo (opcional)<input
+            name="maximo"
+            type="number"
+            min="0"
+            step="any" /></label
+        ><label>Ubicación<input name="ubicacion" /></label>
+      </div>
+    </section>
+    <h3 class="proveedor-seccion">Información comercial</h3>
+    <div class="form-grid factura-general">
+      <label
+        >Proveedor principal<select name="proveedor">
+          <option value="">Sin proveedor asignado</option>
+        </select></label
+      ><label
+        >Estado<select name="estado">
+          <option>Activo</option>
+          <option>Inactivo</option>
+        </select></label
+      >
+    </div>
+    <label class="articulo-check"
+      ><input name="venta" type="checkbox" checked /> Disponible para
+      ventas</label
+    ><label class="articulo-check"
+      ><input name="compra" type="checkbox" checked /> Disponible para
+      compras</label
+    >
+    <div class="modal-acciones">
+      <button type="button" class="btn-secondary" id="cancelar-articulo">
+        Cancelar</button
+      ><button class="primary" type="submit">Guardar artículo</button>
+    </div>
+  </form>
+</article>
+<article class="panel factura-panel" id="ficha-articulo" hidden>
+  <div class="factura-seccion">
+    <div>
+      <h2 id="nombre-articulo"></h2>
+      <p id="detalle-articulo"></p>
+    </div>
+    <button class="btn-secondary" id="volver-articulos">
+      Volver al listado
+    </button>
+  </div>
+  <div class="cliente-pestanas" role="group" aria-label="Ficha del artículo">
+    <button class="btn-secondary" data-articulo-tab="general">
+      Información</button
+    ><button class="btn-secondary" data-articulo-tab="proveedores">
+      Proveedores</button
+    ><button class="btn-secondary" data-articulo-tab="inventario">
+      Inventario</button
+    ><button class="btn-secondary" data-articulo-tab="historial">
+      Historial
+    </button>
+  </div>
+  <div id="contenido-articulo"></div>
+</article>

@@ -1,0 +1,238 @@
+<section class="page-heading">
+  <div>
+    <h1>Compras y gastos</h1>
+    <p>Control de adquisiciones y obligaciones comerciales.</p>
+  </div>
+  <button class="primary" id="nueva-compra">+ Registrar compra o gasto</button>
+</section>
+<section id="listado-compras">
+  <div class="cliente-indicadores" id="indicadores-compras"></div>
+  <article class="panel table-panel">
+    <div class="filters">
+      <input
+        id="buscar-compra"
+        type="search"
+        placeholder="Buscar proveedor, documento o concepto"
+        aria-label="Buscar"
+      /><select id="tipo-compra" aria-label="Tipo">
+        <option value="">Todas las operaciones</option>
+        <option>Compra</option>
+        <option>Gasto</option>
+        <option>Activo</option></select
+      ><select id="estado-compra" aria-label="Estado">
+        <option value="">Todos los estados</option>
+        <option>Pagado</option>
+        <option>Pendiente</option>
+        <option>Parcial</option></select
+      ><label>Desde <input id="compra-desde" type="date" /></label
+      ><label>Hasta <input id="compra-hasta" type="date" /></label>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Documento</th>
+            <th>Concepto</th>
+            <th>Proveedor</th>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Total</th>
+            <th>Saldo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="filas-compras"></tbody>
+      </table>
+    </div>
+    <footer class="table-footer" id="cantidad-compras"></footer>
+  </article>
+</section>
+<article class="panel factura-panel" id="editor-compra" hidden>
+  <h2>Registrar compra o gasto</h2>
+  <form id="form-compra">
+    <h3>Información general</h3>
+    <div class="form-grid factura-general">
+      <label
+        >Tipo de operación<select name="tipo">
+          <option value="Compra">Compra de mercancía o suministros</option>
+          <option value="Gasto">Gasto operativo</option>
+          <option value="Activo">Adquisición de activos</option>
+        </select></label
+      ><label
+        >Proveedor<select name="proveedor" required>
+          <option value="">Seleccionar proveedor</option>
+        </select></label
+      ><label
+        >Fecha del documento<input name="fecha" type="date" required /></label
+      ><label>Factura del proveedor<input name="documento" /></label
+      ><label
+        >Tipo de comprobante<select name="comprobante">
+          <option>Crédito fiscal</option>
+          <option>Consumo</option>
+          <option>Compras</option>
+          <option>Gastos menores</option>
+          <option>Otro / No aplica</option>
+        </select></label
+      ><label>NCF o e-NCF<input name="ncf" /></label
+      ><label
+        >Condición de pago<select name="pago">
+          <option>Contado</option>
+          <option>Crédito</option>
+        </select></label
+      ><label id="vencimiento-compra" hidden
+        >Vencimiento<input name="vencimiento" type="date"
+      /></label>
+    </div>
+    <section id="detalle-gasto" hidden>
+      <h3 class="proveedor-seccion">Detalle del gasto</h3>
+      <div class="form-grid factura-general">
+        <label
+          >Categoría<select name="categoria">
+            <option>Electricidad</option>
+            <option>Alquiler</option>
+            <option>Internet y telefonía</option>
+            <option>Transporte</option>
+            <option>Mantenimiento</option>
+            <option>Publicidad</option>
+            <option>Servicios profesionales</option>
+            <option>Otros</option>
+          </select></label
+        ><label>Concepto<input name="concepto" /></label
+        ><label
+          >Importe sin ITBIS (RD$)<input
+            name="importe"
+            type="number"
+            min="0"
+            step="0.01"
+            value="0" /></label
+        ><label
+          >ITBIS<select name="impuesto">
+            <option value="18">18%</option>
+            <option value="16">16%</option>
+            <option value="0">Sin ITBIS</option>
+          </select></label
+        >
+      </div>
+    </section>
+    <section id="detalle-adquisicion">
+      <div class="factura-seccion">
+        <h3 id="titulo-lineas-compra">Productos adquiridos</h3>
+        <button type="button" class="btn-secondary" id="agregar-compra">
+          + Agregar artículo
+        </button>
+      </div>
+      <div id="lineas-compra"></div>
+      <div class="form-grid factura-general" id="recepcion-compra">
+        <label
+          >Recepción<select name="recepcion">
+            <option>Pendiente de recepción</option>
+            <option>Recibida completamente</option>
+            <option>Recibida parcialmente</option>
+          </select></label
+        ><label
+          >Almacén<input name="almacen" placeholder="Almacén principal"
+        /></label>
+      </div>
+      <label id="categoria-activo" hidden
+        >Categoría del activo<select name="activo">
+          <option>Equipos informáticos</option>
+          <option>Mobiliario</option>
+          <option>Maquinaria</option>
+          <option>Vehículos</option>
+          <option>Otros activos</option>
+        </select></label
+      >
+    </section>
+    <h3 class="proveedor-seccion">Documentación</h3>
+    <label class="factura-notas"
+      >Documento de soporte<input
+        name="adjunto"
+        type="file"
+        accept=".pdf,.jpg,.jpeg,.png" /></label
+    ><label class="factura-notas"
+      >Observaciones<textarea name="notas" rows="3"></textarea>
+    </label>
+    <div class="factura-totales">
+      <div>Subtotal <output id="subtotal-compra"></output></div>
+      <div>Descuentos <output id="descuento-compra"></output></div>
+      <div>ITBIS <output id="itbis-compra"></output></div>
+      <div class="factura-total">Total <output id="total-compra"></output></div>
+    </div>
+    <p id="aviso-compra"></p>
+    <div class="modal-acciones">
+      <button type="button" class="btn-secondary" id="cancelar-compra">
+        Cancelar</button
+      ><button type="button" class="btn-secondary" id="borrador-compra">
+        Guardar borrador</button
+      ><button class="primary" type="submit">Registrar operación</button>
+    </div>
+  </form>
+</article>
+<template id="plantilla-linea-compra"
+  ><div class="factura-articulo">
+    <div class="factura-seccion">
+      <strong>Artículo</strong
+      ><button type="button" class="btn-secondary quitar-compra">
+        Eliminar
+      </button>
+    </div>
+    <div class="form-grid factura-general">
+      <label class="producto-compra"
+        >Producto del catálogo<select class="articulo-compra">
+          <option value="">Seleccionar artículo</option>
+        </select></label
+      ><label class="nombre-activo" hidden
+        >Descripción del activo<input class="descripcion-activo" /></label
+      ><label
+        >Cantidad<input
+          class="cantidad-compra"
+          type="number"
+          min="0.01"
+          step="any"
+          value="1" /></label
+      ><label
+        >Costo unitario (RD$)<input
+          class="costo-compra"
+          type="number"
+          min="0"
+          step="0.01"
+          value="0" /></label
+      ><label
+        >Descuento (%)<input
+          class="rebaja-compra"
+          type="number"
+          min="0"
+          max="100"
+          value="0" /></label
+      ><label
+        >ITBIS<select class="tasa-compra">
+          <option value="18">18%</option>
+          <option value="16">16%</option>
+          <option value="0">Sin ITBIS</option>
+        </select></label
+      >
+    </div>
+    <p>Total del artículo: <output class="total-linea-compra"></output></p></div
+></template>
+<article class="panel factura-panel" id="ficha-compra" hidden>
+  <div class="factura-seccion">
+    <h2 id="titulo-ficha-compra"></h2>
+    <button class="btn-secondary" id="volver-compras">Volver al listado</button>
+  </div>
+  <div class="cliente-indicadores" id="resumen-compra"></div>
+  <div class="cliente-pestanas">
+    <button class="btn-secondary" data-compra-tab="detalle">Detalle</button
+    ><button class="btn-secondary" data-compra-tab="recepcion">
+      Recepciones</button
+    ><button class="btn-secondary" data-compra-tab="pagos">Pagos</button
+    ><button class="btn-secondary" data-compra-tab="documentos">
+      Documentos
+    </button>
+  </div>
+  <p id="contenido-compra"></p>
+  <div class="modal-acciones">
+    <button class="btn-secondary" id="imprimir-compra">Imprimir</button
+    ><a class="primary" href="#pagar">Ir a Cuentas por pagar</a>
+  </div>
+</article>

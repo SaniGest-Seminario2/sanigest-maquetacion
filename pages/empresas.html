@@ -1,0 +1,56 @@
+<section class="page-heading">
+  <div>
+    <h1>Empresas y usuarios</h1>
+    <p>Consulta la información de empresas y usuarios.</p>
+  </div>
+  <button class="primary" id="abrir-formulario">+ Invitar usuario</button>
+</section>
+<article class="panel table-panel">
+  <div class="filters">
+    <input
+      id="table-search"
+      type="search"
+      placeholder="Buscar registros..."
+      aria-label="Buscar registros"
+    /><select id="table-filter" aria-label="Filtrar registros">
+      <option value="">Todos</option></select
+    ><span class="filter-note" id="origen-datos">Sin conexión al backend</span>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+  <footer class="table-footer">
+    Mostrando <span id="row-count">0</span> registros
+  </footer>
+</article>
+<dialog
+  class="modal-cliente"
+  id="modal-modulo"
+  aria-labelledby="titulo-formulario"
+>
+  <form id="formulario-modulo">
+    <div class="modal-encabezado">
+      <h2 id="titulo-formulario">Invitar usuario</h2>
+      <button type="button" class="cerrar-modal" aria-label="Cerrar">×</button>
+    </div>
+    <div class="form-grid">
+      <label>Nombre<input name="campo0" type="text" required /></label
+      ><label>Correo electrónico<input name="campo1" type="email" /></label
+      ><label>Rol<input name="campo2" type="text" /></label>
+    </div>
+    <div class="modal-acciones">
+      <button type="button" class="btn-secondary cerrar-modal">Cancelar</button
+      ><button type="submit" class="primary">Guardar</button>
+    </div>
+  </form>
+</dialog>

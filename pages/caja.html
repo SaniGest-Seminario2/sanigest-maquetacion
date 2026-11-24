@@ -1,0 +1,108 @@
+<section class="page-heading">
+  <div>
+    <h1>Caja y cobros</h1>
+    <p>Consulta facturas y prepara cobros de clientes.</p>
+  </div>
+  <button class="primary" id="turno-caja">Abrir caja</button>
+</section>
+<p id="estado-caja" role="status">Caja cerrada · modo demostración</p>
+<div class="cliente-indicadores" id="indicadores-caja"></div>
+<article class="panel factura-panel" id="panel-turno" hidden>
+  <h2 id="titulo-turno"></h2>
+  <form id="form-turno" class="form-grid">
+    <p id="resumen-turno"></p>
+    <label id="etiqueta-efectivo"
+      >Efectivo (RD$)<input
+        id="efectivo-turno"
+        type="number"
+        min="0"
+        step="0.01"
+        required
+    /></label>
+    <div class="modal-acciones">
+      <button type="button" class="btn-secondary" id="cancelar-turno">
+        Cancelar</button
+      ><button class="primary">Confirmar</button>
+    </div>
+  </form>
+</article>
+<article class="panel table-panel">
+  <div class="filters">
+    <input
+      id="buscar-cobro"
+      type="search"
+      placeholder="Buscar factura o cliente"
+      aria-label="Buscar factura"
+    />
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Factura</th>
+          <th>Cliente</th>
+          <th>Total</th>
+          <th>Saldo pendiente</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="filas-caja"></tbody>
+    </table>
+  </div>
+</article>
+<article class="panel factura-panel" id="editor-cobro" hidden>
+  <h2>Registrar cobro</h2>
+  <p id="factura-cobro"></p>
+  <form id="form-cobro">
+    <div class="factura-seccion">
+      <h3>Medios de pago</h3>
+      <button type="button" class="btn-secondary" id="agregar-pago">
+        + Agregar medio
+      </button>
+    </div>
+    <div id="medios-pago"></div>
+    <template id="plantilla-pago"
+      ><div class="factura-articulo form-grid factura-general">
+        <label
+          >Método<select class="metodo">
+            <option>Efectivo</option>
+            <option>Tarjeta de crédito</option>
+            <option>Tarjeta de débito</option>
+            <option>Transferencia</option>
+            <option>Cheque</option>
+          </select></label
+        ><label
+          >Monto recibido (RD$)<input
+            class="monto"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required /></label
+        ><label class="referencia" hidden
+          >Referencia<input class="numero-referencia" /></label
+        ><button type="button" class="btn-secondary quitar-pago">
+          Eliminar
+        </button>
+      </div></template
+    ><label class="factura-notas"
+      >Observaciones<textarea id="notas-cobro"></textarea>
+    </label>
+    <div class="factura-totales" id="totales-cobro"></div>
+    <p id="error-cobro" role="status"></p>
+    <div class="modal-acciones">
+      <button type="button" class="btn-secondary" id="cancelar-cobro">
+        Cancelar</button
+      ><button class="primary" id="confirmar-cobro">Simular cobro</button>
+    </div>
+  </form>
+</article>
+<article class="panel factura-panel" id="recibo-caja" hidden>
+  <h2>Recibo de demostración</h2>
+  <div id="detalle-recibo"></div>
+  <button class="btn-secondary" id="imprimir-recibo">Imprimir recibo</button>
+</article>
+<article class="panel factura-panel">
+  <h2>Historial del turno</h2>
+  <p>Simulación temporal, sin almacenamiento ni procesamiento real de pagos.</p>
+  <div id="historial-caja"></div>
+</article>

@@ -1,0 +1,160 @@
+<section class="page-heading">
+  <div>
+    <h1>Clientes</h1>
+    <p>Consulta y administra los clientes de tu empresa.</p>
+  </div>
+  <button class="primary" id="nuevo-cliente">+ Nuevo cliente</button>
+</section>
+<section id="listado-clientes">
+  <div class="cliente-indicadores" id="indicadores-clientes"></div>
+  <article class="panel table-panel">
+    <div class="filters">
+      <input
+        id="buscar-cliente"
+        type="search"
+        placeholder="Buscar cliente..."
+        aria-label="Buscar cliente"
+      /><select id="filtrar-cliente" aria-label="Estado">
+        <option value="">Todos</option>
+        <option>Activo</option>
+        <option>Inactivo</option></select
+      ><span class="filter-note" id="origen-clientes"></span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Tipo</th>
+            <th>Teléfono</th>
+            <th>Condición de pago</th>
+            <th>Balance pendiente</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="filas-clientes"></tbody>
+      </table>
+    </div>
+    <footer class="table-footer">
+      Mostrando <span id="cantidad-clientes">0</span> registros
+    </footer>
+  </article>
+</section>
+<article class="panel factura-panel" id="editor-cliente" hidden>
+  <h2 id="titulo-cliente">Nuevo cliente</h2>
+  <form id="form-cliente">
+    <h3>Información general</h3>
+    <div class="form-grid factura-general">
+      <label
+        >Tipo de cliente<select name="tipo">
+          <option value="fisica">Persona física</option>
+          <option value="juridica">Persona jurídica</option>
+        </select></label
+      >
+      <label
+        ><span id="etiqueta-nombre">Nombre completo *</span
+        ><input name="nombre" required
+      /></label>
+      <label id="campo-comercial" hidden
+        >Nombre comercial<input name="comercial"
+      /></label>
+      <label
+        ><span id="etiqueta-identificacion">Cédula o RNC</span
+        ><input name="identificacion"
+      /></label>
+      <label>Teléfono principal<input name="telefono" type="tel" /></label
+      ><label>Correo electrónico<input name="correo" type="email" /></label
+      ><label
+        ><span id="etiqueta-contacto">Teléfono alternativo</span
+        ><input name="contacto"
+      /></label>
+    </div>
+    <h3 class="proveedor-seccion">Dirección de facturación</h3>
+    <div class="form-grid factura-general">
+      <label class="proveedor-ancho">Dirección<input name="direccion" /></label
+      ><label>Provincia<input name="provincia" /></label
+      ><label>Municipio<input name="municipio" /></label
+      ><label>País<input name="pais" value="República Dominicana" /></label>
+    </div>
+    <h3 class="proveedor-seccion">Información fiscal y comercial</h3>
+    <div class="form-grid factura-general">
+      <label
+        >Comprobante habitual<select name="comprobante">
+          <option>Consumidor final</option>
+          <option>Crédito fiscal</option>
+          <option>Regímenes especiales</option>
+          <option>Gubernamental</option>
+        </select></label
+      ><label
+        >Condición de pago<select name="pago">
+          <option>Contado</option>
+          <option>Crédito</option>
+          <option>Ambas</option>
+        </select></label
+      ><label class="campo-credito" hidden
+        >Límite de crédito (RD$)<input
+          name="limite"
+          type="number"
+          min="0"
+          step="0.01" /></label
+      ><label class="campo-credito" hidden
+        >Plazo de pago<select name="plazo">
+          <option value="15">15 días</option>
+          <option value="30">30 días</option>
+          <option value="45">45 días</option>
+          <option value="60">60 días</option>
+          <option value="90">90 días</option>
+        </select></label
+      >
+    </div>
+    <h3 class="proveedor-seccion">Información adicional</h3>
+    <div class="form-grid factura-general">
+      <label
+        >Categoría<select name="categoria">
+          <option>Regular</option>
+          <option>Frecuente</option>
+          <option>Mayorista</option>
+          <option>Corporativo</option>
+        </select></label
+      ><label
+        >Estado<select name="estado">
+          <option>Activo</option>
+          <option>Inactivo</option>
+        </select></label
+      >
+    </div>
+    <label class="factura-notas"
+      >Observaciones<textarea name="observaciones" rows="3"></textarea>
+    </label>
+    <div class="modal-acciones">
+      <button type="button" class="btn-secondary" id="cancelar-cliente">
+        Cancelar</button
+      ><button class="primary" type="submit">Guardar cliente</button>
+    </div>
+  </form>
+</article>
+<article class="panel factura-panel" id="ficha-cliente" hidden>
+  <div class="factura-seccion">
+    <div>
+      <h2 id="nombre-ficha"></h2>
+      <p id="tipo-ficha"></p>
+    </div>
+    <button class="btn-secondary" id="volver-clientes">
+      Volver al listado
+    </button>
+  </div>
+  <div
+    class="cliente-pestanas"
+    role="group"
+    aria-label="Información del cliente"
+  >
+    <button class="btn-secondary" data-pestana="general">Información</button
+    ><button class="btn-secondary" data-pestana="facturas">Facturas</button
+    ><button class="btn-secondary" data-pestana="pagos">Pagos</button
+    ><button class="btn-secondary" data-pestana="cuenta">
+      Estado de cuenta
+    </button>
+  </div>
+  <div id="contenido-ficha"></div>
+</article>

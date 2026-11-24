@@ -1,0 +1,160 @@
+<section class="page-heading">
+  <div>
+    <h1>Facturación</h1>
+    <p>Consulta la información de facturación.</p>
+  </div>
+  <button class="primary" id="abrir-formulario">+ Nueva factura</button>
+</section>
+<article class="panel table-panel">
+  <div class="filters">
+    <input
+      id="table-search"
+      type="search"
+      placeholder="Buscar registros..."
+      aria-label="Buscar registros"
+    /><select id="table-filter" aria-label="Filtrar registros">
+      <option value="">Todos</option></select
+    ><span class="filter-note" id="origen-datos">Sin conexión al backend</span>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Número</th>
+          <th>Cliente</th>
+          <th>Emisión</th>
+          <th>Total</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+  <footer class="table-footer">
+    Mostrando <span id="row-count">0</span> registros
+  </footer>
+</article>
+<section id="editor-factura" hidden>
+  <form id="formulario-factura" class="panel factura-panel">
+    <div class="modal-encabezado">
+      <h2>Nueva factura</h2>
+      <span>Borrador</span>
+    </div>
+    <h3>Información general</h3>
+    <div class="form-grid factura-general">
+      <label
+        >Cliente<select name="cliente" required>
+          <option value="">Seleccionar cliente</option>
+        </select></label
+      >
+      <label
+        >Tipo de comprobante<select name="comprobante">
+          <option>Consumidor final</option>
+          <option>Crédito fiscal</option>
+        </select></label
+      >
+      <label
+        >Condición de pago<select name="condicion">
+          <option>Contado</option>
+          <option>Crédito</option>
+        </select></label
+      >
+      <label
+        >Fecha de emisión<input name="emision" type="date" required
+      /></label>
+      <label
+        >Fecha de vencimiento<input name="vencimiento" type="date"
+      /></label>
+    </div>
+    <div class="factura-seccion">
+      <h3>Productos y servicios</h3>
+      <button type="button" class="btn-secondary" id="agregar-articulo">
+        + Agregar artículo
+      </button>
+    </div>
+    <p id="catalogo-aviso" class="filter-note"></p>
+    <div id="articulos-factura"></div>
+    <template id="plantilla-articulo">
+      <div class="factura-articulo form-grid">
+        <div class="factura-seccion">
+          <strong>Artículo</strong
+          ><button type="button" class="btn-secondary quitar-articulo">
+            Eliminar
+          </button>
+        </div>
+        <label
+          >Producto o servicio<select class="producto-factura" required>
+            <option value="">Seleccionar producto o servicio</option>
+          </select></label
+        >
+        <div class="factura-campos">
+          <label
+            >Cantidad<input
+              class="cantidad"
+              type="number"
+              min="0.01"
+              step="0.01"
+              value="1"
+              required
+          /></label>
+          <label
+            >Precio unitario (RD$)<input
+              class="precio"
+              type="number"
+              min="0"
+              step="0.01"
+              value="0"
+              required
+          /></label>
+          <label
+            >Descuento (%)<input
+              class="descuento"
+              type="number"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+              required
+          /></label>
+          <label
+            >ITBIS<select class="impuesto">
+              <option value="18">18%</option>
+              <option value="16">16%</option>
+              <option value="0">0% / Exento</option>
+            </select></label
+          >
+        </div>
+        <div class="factura-seccion">
+          <span>Importe antes de impuestos</span
+          ><strong class="importe-articulo">RD$ 0.00</strong>
+        </div>
+      </div>
+    </template>
+    <label class="factura-notas"
+      >Observaciones<textarea name="observaciones" rows="3"></textarea>
+    </label>
+    <div class="factura-totales" aria-live="polite">
+      <div>
+        <span>Subtotal bruto</span
+        ><strong id="subtotal-factura">RD$ 0.00</strong>
+      </div>
+      <div>
+        <span>Descuento</span><strong id="descuento-factura">RD$ 0.00</strong>
+      </div>
+      <div><span>ITBIS</span><strong id="itbis-factura">RD$ 0.00</strong></div>
+      <div class="factura-total">
+        <span>Total de la factura</span
+        ><strong id="total-factura">RD$ 0.00</strong>
+      </div>
+    </div>
+    <p class="filter-note">
+      Cálculos preliminares. La validación fiscal y el guardado se integrarán
+      con el backend.
+    </p>
+    <div class="modal-acciones">
+      <button type="button" id="cancelar-factura" class="btn-secondary">
+        Cancelar</button
+      ><button type="submit" class="primary">Guardar factura</button>
+    </div>
+  </form>
+</section>

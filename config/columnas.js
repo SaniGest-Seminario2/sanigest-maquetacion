@@ -1,0 +1,27 @@
+export const columnas = {
+  facturacion: ["Número", "Cliente", "Emisión", "Total", "Estado"],
+  empresas: ["Usuario", "Correo", "Rol", "Estado"],
+  clientes: ["Cliente", "Teléfono", "Correo", "Balance pendiente", "Estado"],
+  proveedores: ["Proveedor", "Contacto", "Teléfono", "Balance pendiente"],
+  productos: ["Nombre", "Tipo", "Precio", "Estado"],
+  ventas: ["Operación", "Cliente", "Fecha", "Monto", "Estado"],
+  compras: ["Concepto", "Proveedor", "Fecha", "Categoría", "Monto", "Estado"],
+  cobrar: [
+    "Cliente",
+    "Documento",
+    "Vencimiento",
+    "Monto original",
+    "Saldo",
+    "Estado",
+  ],
+  pagar: [
+    "Proveedor",
+    "Concepto",
+    "Vencimiento",
+    "Monto original",
+    "Saldo",
+    "Estado",
+  ],
+  movimientos: ["Fecha", "Descripción", "Categoría", "Tipo", "Importe"],
+  reportes: ["Indicador", "Valor"],
+};

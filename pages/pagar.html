@@ -1,0 +1,36 @@
+<section class="page-heading">
+  <div>
+    <h1>Cuentas por pagar</h1>
+    <p>Consulta la información de cuentas por pagar.</p>
+  </div>
+</section>
+<article class="panel table-panel">
+  <div class="filters">
+    <input
+      id="table-search"
+      type="search"
+      placeholder="Buscar registros..."
+      aria-label="Buscar registros"
+    /><select id="table-filter" aria-label="Filtrar registros">
+      <option value="">Todos</option></select
+    ><span class="filter-note" id="origen-datos">Sin conexión al backend</span>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Proveedor</th>
+          <th>Concepto</th>
+          <th>Vencimiento</th>
+          <th>Monto original</th>
+          <th>Saldo</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+  <footer class="table-footer">
+    Mostrando <span id="row-count">0</span> registros
+  </footer>
+</article>
