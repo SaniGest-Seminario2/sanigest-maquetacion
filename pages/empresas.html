@@ -1,56 +1,575 @@
-<section class="page-heading">
-  <div>
-    <h1>Empresas y usuarios</h1>
-    <p>Consulta la información de empresas y usuarios.</p>
-  </div>
-  <button class="primary" id="abrir-formulario">+ Invitar usuario</button>
-</section>
-<article class="panel table-panel">
-  <div class="filters">
+<div class="sg-equipo">
+  <header class="page-heading">
+    <div>
+      <h1>Empresa y equipo</h1>
+      <p>Administra tu organización y sus accesos.</p>
+    </div>
+  </header>
+  <nav class="sg-tabs" aria-label="Empresa y equipo">
+    <button type="button" data-tab="empresa">Mi empresa</button>
+    <button type="button" data-tab="configuracion">Configuración</button>
+    <button type="button" data-tab="usuarios">Usuarios</button>
+    <button type="button" data-tab="invitaciones">Invitaciones</button>
+    <button type="button" data-tab="asesores">Asesores</button>
+  </nav>
+  <section data-panel="empresa" class="panel sg-panel">
+    <div class="sg-company-head">
+      <div class="sg-company-icon" aria-hidden="true">DE</div>
+      <div>
+        <h2 data-empresa="nombre"></h2>
+        <span class="sg-status">Empresa activa</span>
+      </div>
+      <button class="btn-secondary" data-abrir="editar">Editar empresa</button>
+    </div>
+    <h3 class="sg-section-title">Información general</h3>
+    <dl class="sg-details">
+      <div>
+        <dt>Razón social</dt>
+        <dd data-empresa="razon"></dd>
+      </div>
+      <div>
+        <dt>RNC</dt>
+        <dd data-empresa="rnc"></dd>
+      </div>
+      <div>
+        <dt>Actividad económica</dt>
+        <dd data-empresa="actividad"></dd>
+      </div>
+      <div>
+        <dt>Moneda</dt>
+        <dd data-empresa="moneda"></dd>
+      </div>
+      <div>
+        <dt>Dirección</dt>
+        <dd data-empresa="direccion"></dd>
+      </div>
+      <div>
+        <dt>Correo</dt>
+        <dd data-empresa="correo"></dd>
+      </div>
+      <div>
+        <dt>Teléfono</dt>
+        <dd data-empresa="telefono"></dd>
+      </div>
+      <div>
+        <dt>Provincia</dt>
+        <dd data-empresa="provincia"></dd>
+      </div>
+      <div>
+        <dt>Municipio</dt>
+        <dd data-empresa="municipio"></dd>
+      </div>
+    </dl>
+  </section>
+  <section data-panel="configuracion" class="panel sg-panel" hidden>
+    <h2>Configuración de empresa</h2>
+    <p class="sg-muted">
+      Datos de apertura y preferencias. Cambios temporales de demostración.
+    </p>
+    <nav class="sg-tabs" aria-label="Configuración">
+      <button type="button" data-config-tab="0">General</button
+      ><button type="button" data-config-tab="1">Fiscal</button
+      ><button type="button" data-config-tab="2">Finanzas</button
+      ><button type="button" data-config-tab="3">Inventario</button
+      ><button type="button" data-config-tab="4">Documentos</button>
+    </nav>
+    <form class="sg-form" data-config-form data-destino="configuracion">
+      <section data-config-panel="0">
+        <h3 class="sg-section-title">General</h3>
+        <div class="form-grid">
+          <label
+            >Idioma<select name="idioma">
+              <option>Español</option>
+            </select></label
+          ><label>Zona horaria<input name="zona" type="text" /></label
+          ><label
+            >Inicio ejercicio fiscal<select name="ejercicio">
+              <option>Enero</option>
+              <option>Abril</option>
+              <option>Julio</option>
+              <option>Octubre</option>
+            </select></label
+          ><label
+            >Formato de fecha<select name="fecha">
+              <option>DD/MM/AAAA</option>
+              <option>AAAA-MM-DD</option>
+            </select></label
+          ><label
+            >Decimales<input name="decimales" type="number" step="any"
+          /></label>
+        </div>
+      </section>
+      <section data-config-panel="1" hidden>
+        <h3 class="sg-section-title">Fiscal</h3>
+        <div class="form-grid">
+          <label
+            >Tasa general ITBIS (%)<input
+              name="itbis"
+              type="number"
+              step="any" /></label
+          ><label
+            >Modalidad de facturación<select name="modalidad">
+              <option>Por configurar</option>
+              <option>Electrónica</option>
+              <option>Tradicional</option>
+            </select></label
+          ><label
+            >Comprobantes autorizados<input name="comprobantes" type="text"
+          /></label>
+        </div>
+      </section>
+      <section data-config-panel="2" hidden>
+        <h3 class="sg-section-title">Finanzas</h3>
+        <div class="form-grid">
+          <label>Fecha de apertura<input name="apertura" type="date" /></label
+          ><label
+            >Caja general (RD$)<input
+              name="caja"
+              type="number"
+              step="any" /></label
+          ><label
+            >Caja chica (RD$)<input
+              name="chica"
+              type="number"
+              step="any" /></label
+          ><label
+            >Banco (RD$)<input name="banco" type="number" step="any" /></label
+          ><label
+            >Tarjetas por liquidar (RD$)<input
+              name="tarjetas"
+              type="number"
+              step="any" /></label
+          ><label
+            >Plazo habitual de crédito (días)<input
+              name="plazo"
+              type="number"
+              step="any"
+          /></label>
+        </div>
+        <p class="sg-muted">
+          Los saldos de apertura no son ingresos ni egresos del período.
+          Registra inventario y deudas iniciales en sus módulos correspondientes
+          cuando se habilite la integración.
+        </p>
+      </section>
+      <section data-config-panel="3" hidden>
+        <h3 class="sg-section-title">Inventario</h3>
+        <div class="form-grid">
+          <label>Almacén principal<input name="almacen" type="text" /></label
+          ><label
+            >Método de valoración<select name="valoracion">
+              <option>Por configurar</option>
+              <option>Promedio ponderado</option>
+              <option>PEPS</option>
+            </select></label
+          ><label
+            >Avisar existencia mínima<input
+              name="minimo"
+              type="checkbox" /></label
+          ><label
+            >Impedir ventas sin existencias<input
+              name="bloqueo"
+              type="checkbox"
+          /></label>
+        </div>
+      </section>
+      <section data-config-panel="4" hidden>
+        <h3 class="sg-section-title">Documentos</h3>
+        <div class="form-grid">
+          <label
+            >Nombre en facturas<input name="nombreFactura" type="text" /></label
+          ><label>Pie de factura<input name="pie" type="text" /></label
+          ><label>Prefijo cotizaciones<input name="cot" type="text" /></label
+          ><label>Prefijo recibos<input name="rec" type="text" /></label
+          ><label>Mostrar logo<input name="logo" type="checkbox" /></label
+          ><label
+            >Mostrar contacto<input name="contacto" type="checkbox"
+          /></label>
+        </div>
+      </section>
+      <div class="sg-actions">
+        <button class="primary">Guardar configuración</button>
+      </div>
+    </form>
+  </section>
+  <section data-panel="usuarios" class="panel sg-panel" hidden>
+    <div class="panel-title">
+      <h2>Usuarios de la empresa</h2>
+      <button class="primary" data-abrir="invitar">+ Invitar usuario</button>
+    </div>
     <input
-      id="table-search"
       type="search"
-      placeholder="Buscar registros..."
-      aria-label="Buscar registros"
-    /><select id="table-filter" aria-label="Filtrar registros">
-      <option value="">Todos</option></select
-    ><span class="filter-note" id="origen-datos">Sin conexión al backend</span>
-  </div>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>Usuario</th>
-          <th>Correo</th>
-          <th>Rol</th>
-          <th>Estado</th>
-        </tr>
-      </thead>
-      <tbody id="table-body"></tbody>
-    </table>
-  </div>
-  <footer class="table-footer">
-    Mostrando <span id="row-count">0</span> registros
-  </footer>
-</article>
-<dialog
-  class="modal-cliente"
-  id="modal-modulo"
-  aria-labelledby="titulo-formulario"
->
-  <form id="formulario-modulo">
-    <div class="modal-encabezado">
-      <h2 id="titulo-formulario">Invitar usuario</h2>
-      <button type="button" class="cerrar-modal" aria-label="Cerrar">×</button>
+      data-buscar
+      placeholder="Buscar usuario"
+      aria-label="Buscar usuario"
+    />
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-registro>
+            <td>Ana Martínez</td>
+            <td>ana@example.com</td>
+            <td>Propietaria</td>
+            <td><span class="sg-status">Activo</span></td>
+            <td>—</td>
+          </tr>
+          <tr data-registro>
+            <td>Carlos Núñez</td>
+            <td>carlos@example.com</td>
+            <td>Cajero</td>
+            <td><span class="sg-status">Activo</span></td>
+            <td>
+              <button class="btn-secondary" data-usuario="1">
+                Ver detalle
+              </button>
+            </td>
+          </tr>
+          <tr data-registro>
+            <td>Sofía Reyes</td>
+            <td>sofia@example.com</td>
+            <td>Facturador</td>
+            <td><span class="sg-status">Activo</span></td>
+            <td>
+              <button class="btn-secondary" data-usuario="2">
+                Ver detalle
+              </button>
+            </td>
+          </tr>
+          <tr data-registro>
+            <td>Pedro Méndez</td>
+            <td>pedro@example.com</td>
+            <td>Encargado de compras</td>
+            <td><span class="sg-status">Activo</span></td>
+            <td>
+              <button class="btn-secondary" data-usuario="3">
+                Ver detalle
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <div class="form-grid">
-      <label>Nombre<input name="campo0" type="text" required /></label
-      ><label>Correo electrónico<input name="campo1" type="email" /></label
-      ><label>Rol<input name="campo2" type="text" /></label>
-    </div>
-    <div class="modal-acciones">
-      <button type="button" class="btn-secondary cerrar-modal">Cancelar</button
-      ><button type="submit" class="primary">Guardar</button>
-    </div>
-  </form>
-</dialog>
+  </section>
+  <section data-panel="invitaciones" class="panel sg-panel" hidden>
+    <h2>Invitaciones pendientes</h2>
+    <button class="primary" data-abrir="invitar">+ Invitar usuario</button>
+    <article class="sg-panel">
+      <strong>laura@example.com</strong>
+      <p><span class="sg-status sg-pending">Pendiente</span> · Cajera</p>
+      <button class="btn-secondary" data-demo="Reenviar invitación">
+        Reenviar
+      </button>
+      <button class="btn-secondary" data-demo="Cancelar invitación">
+        Cancelar invitación
+      </button>
+    </article>
+    <article class="sg-panel">
+      <strong>rafael@example.com</strong>
+      <p><span class="sg-status sg-pending">Pendiente</span> · Compras</p>
+      <button class="btn-secondary" data-demo="Reenviar invitación">
+        Reenviar
+      </button>
+      <button class="btn-secondary" data-demo="Cancelar invitación">
+        Cancelar invitación
+      </button>
+    </article>
+  </section>
+  <section data-panel="asesores" class="panel sg-panel" hidden>
+    <h2>Asesores autorizados</h2>
+    <button class="primary" data-abrir="autorizar">+ Autorizar asesor</button>
+    <article class="sg-panel">
+      <h3>SANISA Administración &amp; Consultoría</h3>
+      <p><span class="sg-status">Autorizado</span> · Asesoría contable</p>
+      <button class="btn-secondary" data-abrir="permisos">
+        Modificar permisos
+      </button>
+      <button class="btn-secondary" data-abrir="revocar">Revocar acceso</button>
+    </article>
+  </section>
+  <dialog id="editar" class="sg-dialog">
+    <h2>Editar empresa</h2>
+    <form class="sg-form" data-destino="empresa">
+      <div class="form-grid">
+        <label
+          >Nombre comercial<input
+            name="nombre"
+            type="text"
+            value=""
+            required /></label
+        ><label
+          >Razón social<input
+            name="razon"
+            type="text"
+            value=""
+            required /></label
+        ><label
+          >RNC o cédula<input name="rnc" type="text" value="" required /></label
+        ><label
+          >Tipo de empresa<select name="tipo">
+            <option>Persona jurídica</option>
+            <option>Persona física</option>
+          </select></label
+        ><label
+          >Actividad económica<select name="actividad">
+            <option>Comercio</option>
+            <option>Servicios</option>
+            <option>Manufactura</option>
+            <option>Otra</option>
+          </select></label
+        ><label>Teléfono<input name="telefono" type="tel" value="" /></label
+        ><label
+          >Correo de empresa<input name="correo" type="email" value="" /></label
+        ><label
+          >Provincia<input
+            name="provincia"
+            type="text"
+            value=""
+            required /></label
+        ><label
+          >Municipio<input
+            name="municipio"
+            type="text"
+            value=""
+            required /></label
+        ><label
+          >Moneda<select name="moneda">
+            <option>DOP — Peso dominicano</option>
+          </select></label
+        >
+      </div>
+      <label
+        >Dirección<input name="direccion" type="text" value="" required
+      /></label>
+      <div class="sg-actions">
+        <button class="primary">Guardar cambios</button>
+      </div>
+    </form>
+    <button type="button" class="btn-secondary" data-cerrar>Cancelar</button>
+  </dialog>
+  <dialog id="invitar" class="sg-dialog">
+    <h2>Invitar usuario</h2>
+    <form class="sg-form" data-destino="invitaciones">
+      <label>Correo electrónico<input type="email" value="" required /></label
+      ><label
+        >Rol asignado<select>
+          <option>Administrador</option>
+          <option>Facturador</option>
+          <option>Cajero</option>
+          <option>Encargado de compras</option>
+          <option>Contador</option>
+          <option>Solo consulta</option>
+        </select></label
+      >
+      <div class="sg-actions">
+        <button class="primary">Enviar invitación</button>
+      </div>
+    </form>
+    <button type="button" class="btn-secondary" data-cerrar>Cancelar</button>
+  </dialog>
+  <dialog id="detalle" class="sg-dialog">
+    <h2 data-nombre></h2>
+    <p data-correo></p>
+    <p data-rol></p>
+    <p>Estado: Activo</p>
+    <button class="btn-secondary" data-abrir="rol">Cambiar rol</button>
+    <button class="btn-secondary" data-abrir="retirar">Retirar acceso</button>
+    <button class="btn-secondary" data-cerrar>Cerrar</button>
+  </dialog>
+  <dialog id="rol" class="sg-dialog">
+    <h2>Cambiar rol</h2>
+    <form class="sg-form" data-destino="usuarios">
+      <p data-rol></p>
+      <label
+        >Nuevo rol<select>
+          <option>Administrador</option>
+          <option>Facturador</option>
+          <option>Cajero</option>
+          <option>Encargado de compras</option>
+          <option>Contador</option>
+          <option>Solo consulta</option>
+        </select></label
+      >
+      <div class="sg-actions">
+        <button class="primary">Confirmar cambio</button>
+      </div>
+    </form>
+    <button type="button" class="btn-secondary" data-cerrar>Cancelar</button>
+  </dialog>
+  <dialog id="retirar" class="sg-dialog">
+    <h2>Retirar acceso</h2>
+    <form class="sg-form" data-destino="usuarios">
+      <p>Se conserva la cuenta personal y el historial de operaciones.</p>
+      <label>Motivo<input type="text" value="" required /></label
+      ><label class="sg-check"
+        ><input type="checkbox" required />Confirmo retirar el acceso</label
+      >
+      <div class="sg-actions">
+        <button class="primary">Retirar acceso</button>
+      </div>
+    </form>
+    <button type="button" class="btn-secondary" data-cerrar>Cancelar</button>
+  </dialog>
+  <dialog id="autorizar" class="sg-dialog">
+    <h2>Autorizar asesor</h2>
+    <form class="sg-form" data-destino="asesores">
+      <label>Correo electrónico<input type="email" value="" required /></label
+      ><label
+        >Nombre o firma consultora<input type="text" value="" required /></label
+      ><label
+        >Vigencia<select>
+          <option>Hasta revocación</option>
+          <option>30 días</option>
+          <option>90 días</option>
+          <option>1 año</option>
+        </select></label
+      >
+      <h3>Permisos por módulo</h3>
+      <label
+        >Dashboard<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Facturación y ventas<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Clientes<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Proveedores y productos<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Compras y gastos<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Cuentas por cobrar y pagar<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Caja y cobros<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Ingresos y egresos<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Reportes financieros<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      >
+      <div class="sg-actions">
+        <button class="primary">Enviar autorización</button>
+      </div>
+    </form>
+    <button type="button" class="btn-secondary" data-cerrar>Cancelar</button>
+  </dialog>
+  <dialog id="permisos" class="sg-dialog">
+    <h2>Modificar permisos</h2>
+    <form class="sg-form" data-destino="asesores">
+      <label
+        >Dashboard<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Facturación y ventas<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Clientes<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Proveedores y productos<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Compras y gastos<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Cuentas por cobrar y pagar<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Caja y cobros<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Ingresos y egresos<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      ><label
+        >Reportes financieros<select>
+          <option>Sin acceso</option>
+          <option>Consultar</option>
+          <option>Gestionar</option>
+        </select></label
+      >
+      <div class="sg-actions">
+        <button class="primary">Guardar permisos</button>
+      </div>
+    </form>
+    <button type="button" class="btn-secondary" data-cerrar>Cancelar</button>
+  </dialog>
+  <dialog id="revocar" class="sg-dialog">
+    <h2>Revocar acceso</h2>
+    <form class="sg-form" data-destino="asesores">
+      <p>Solo se revoca el acceso a esta empresa.</p>
+      <label>Motivo<input type="text" value="" required /></label
+      ><label class="sg-check"
+        ><input type="checkbox" required />Confirmo la revocación</label
+      >
+      <div class="sg-actions">
+        <button class="primary">Revocar acceso</button>
+      </div>
+    </form>
+    <button type="button" class="btn-secondary" data-cerrar>Cancelar</button>
+  </dialog>
+</div>

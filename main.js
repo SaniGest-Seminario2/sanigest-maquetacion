@@ -1,3 +1,4 @@
+import { iniciarAcceso } from "./pages/acceso.js";
 import "./components/sidebar.js";
 import "./components/header.js";
 import { modules } from "./components/sidebar.js";
@@ -35,21 +36,39 @@ try {
 
 let navegacionActual = 0;
 async function mostrarPagina() {
-  const id = location.hash.slice(1) || "dashboard";
-  const titulo = modules.find((modulo) => modulo[0] === id)?.[1];
+  const id = location.hash.slice(1) || "login";
+  const rutas = {
+    login: "auth/login",
+    registro: "auth/registro",
+    perfil: "auth/perfil",
+    "sesion-expirada": "auth/sesion-expirada",
+    bienvenida: "onboarding/bienvenida",
+    "registrar-empresa": "onboarding/registrar-empresa",
+    "aceptar-invitacion": "onboarding/aceptar-invitacion",
+    "empresas-autorizadas": "onboarding/empresas-autorizadas",
+  };
+  const externa = Boolean(rutas[id] && id !== "perfil");
+  app.classList.toggle("sg-exterior", externa);
+  const titulo =
+    modules.find((modulo) => modulo[0] === id)?.[1] || (rutas[id] ? id : null);
   const contenido = document.querySelector("#page-content");
   const navegacion = ++navegacionActual;
+  contenido.onclick = contenido.oninput = contenido.onsubmit = null;
   if (!titulo) {
     contenido.innerHTML = "<h1>Página no encontrada</h1>";
     return;
   }
   document.title = `${titulo} | SaniGest`;
   try {
-    const respuesta = await fetch(`./pages/${id}.html`);
+    const respuesta = await fetch(`./pages/${rutas[id] || id}.html`);
     if (!respuesta.ok) throw new Error("No se encontró la plantilla");
     const html = await respuesta.text();
     if (navegacion !== navegacionActual) return;
     contenido.innerHTML = html;
+    if (rutas[id] || id === "empresas") {
+      iniciarAcceso(contenido);
+      return;
+    }
     if (
       id !== "dashboard" &&
       id !== "clientes" &&
