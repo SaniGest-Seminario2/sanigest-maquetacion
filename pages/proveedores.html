@@ -24,6 +24,7 @@
           <th>Contacto</th>
           <th>Teléfono</th>
           <th>Balance pendiente</th>
+          <th>Acciones</th>
         </tr>
       </thead>
       <tbody id="table-body"></tbody>
@@ -35,7 +36,7 @@
 </article>
 <section id="editor-proveedor" class="panel factura-panel" hidden>
   <form id="formulario-proveedor">
-    <h2>Nuevo proveedor</h2>
+    <h2 id="titulo-proveedor">Nuevo proveedor</h2>
     <p>Registra la información comercial y los suministros del proveedor.</p>
     <h3 class="proveedor-seccion">Información general</h3>
     <div class="form-grid factura-general">
@@ -57,18 +58,23 @@
           <option value="servicio">Servicios</option>
         </select></label
       >
-      <label
-        >Categoría principal<select name="categoria">
-          <option value="">Seleccionar categoría</option>
-          <option>Materiales y suministros</option>
-          <option>Equipos tecnológicos</option>
-          <option>Mercancías</option>
-          <option>Alimentos y bebidas</option>
-          <option>Mantenimiento</option>
-          <option>Servicios profesionales</option>
-          <option>Otros</option>
-        </select></label
-      >
+      <div>
+        <label
+          >Categoría principal<select name="categoria">
+            <option value="">Seleccionar categoría</option>
+            <option>Materiales y suministros</option>
+            <option>Equipos tecnológicos</option>
+            <option>Mercancías</option>
+            <option>Alimentos y bebidas</option>
+            <option>Mantenimiento</option>
+            <option>Servicios profesionales</option>
+            <option>Otros</option>
+          </select></label
+        >
+        <button type="button" class="btn-secondary" id="categorias-proveedor">
+          + Administrar categorías
+        </button>
+      </div>
       <label
         >Condición de pago<select name="condicion">
           <option>Contado</option>
@@ -150,3 +156,32 @@
     </div>
   </article>
 </template>
+
+<article id="ficha-proveedor" class="panel factura-panel" hidden>
+  <h2>Ficha del proveedor</h2>
+  <div id="datos-proveedor" class="form-grid"></div>
+  <button type="button" class="btn-secondary" id="volver-proveedor">
+    Volver al listado
+  </button>
+</article>
+
+<dialog id="dialogo-categorias" class="panel categoria-dialogo">
+  <form>
+    <h2>Administrar categorías</h2>
+    <div class="lista-categorias"></div>
+    <label
+      >Nombre de categoría *<input
+        name="nombre"
+        required
+        maxlength="100"
+        placeholder="Ej. Materiales de oficina" /></label
+    ><label
+      >Descripción (opcional)<textarea name="descripcion" rows="2"></textarea>
+    </label>
+    <p class="aviso-categoria" role="alert"></p>
+    <div class="modal-acciones">
+      <button type="button" class="btn-secondary" data-cerrar>Cancelar</button
+      ><button class="primary" type="submit">Guardar categoría</button>
+    </div>
+  </form>
+</dialog>

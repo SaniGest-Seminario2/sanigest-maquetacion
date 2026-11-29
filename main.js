@@ -73,6 +73,7 @@ async function mostrarPagina() {
       id !== "dashboard" &&
       id !== "clientes" &&
       id !== "productos" &&
+      id !== "proveedores" &&
       id !== "ventas" &&
       id !== "caja" &&
       id !== "compras" &&

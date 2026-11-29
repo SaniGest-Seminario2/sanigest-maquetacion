@@ -21,6 +21,7 @@
       ><select id="stock-articulo" aria-label="Existencias">
         <option value="">Todas las existencias</option>
         <option>Disponible</option>
+        <option>En el mínimo</option>
         <option>Stock bajo</option>
         <option>Agotado</option></select
       ><span id="origen-articulos"></span>
@@ -34,7 +35,8 @@
             <th>Tipo</th>
             <th>Costo</th>
             <th>Precio sin ITBIS</th>
-            <th>Stock</th>
+            <th>Stock mínimo</th>
+            <th>Stock actual</th>
             <th>Estado</th>
             <th>Acciones</th>
           </tr>
@@ -58,9 +60,14 @@
           <option>Servicio</option>
         </select></label
       ><label>Nombre *<input name="nombre" required /></label
-      ><label>SKU<input name="sku" /></label
-      ><label>Categoría<select name="categoria"></select></label
-      ><label data-fisico>Código de barras<input name="barras" /></label
+      ><label>SKU<input name="sku" /></label>
+      <div>
+        <label>Categoría<select name="categoria"></select></label
+        ><button type="button" class="btn-secondary" id="categorias-articulo">
+          + Administrar categorías
+        </button>
+      </div>
+      <label data-fisico>Código de barras<input name="barras" /></label
       ><label>Unidad de medida<select name="unidad"></select></label>
     </div>
     <label class="factura-notas"
@@ -180,3 +187,52 @@
   </div>
   <div id="contenido-articulo"></div>
 </article>
+
+<dialog id="dialogo-categorias" class="panel categoria-dialogo">
+  <form>
+    <h2>Administrar categorías</h2>
+    <div class="lista-categorias"></div>
+    <label
+      >Nombre de categoría *<input
+        name="nombre"
+        required
+        maxlength="100"
+        placeholder="Ej. Materiales de oficina" /></label
+    ><label
+      >Descripción (opcional)<textarea name="descripcion" rows="2"></textarea>
+    </label>
+    <p class="aviso-categoria" role="alert"></p>
+    <div class="modal-acciones">
+      <button type="button" class="btn-secondary" data-cerrar>Cancelar</button
+      ><button class="primary" type="submit">Guardar categoría</button>
+    </div>
+  </form>
+</dialog>
+<template id="plantilla-historial"
+  ><h3>Historial</h3>
+  <div class="filters">
+    <label>Desde<input type="date" /></label
+    ><label>Hasta<input type="date" /></label
+    ><label
+      >Movimiento<select>
+        <option value="">Todos</option>
+      </select></label
+    >
+  </div>
+  <p class="filter-note">
+    Datos de demostración; historial real pendiente de API.
+  </p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Movimiento</th>
+          <th>Referencia</th>
+          <th>Cantidad</th>
+          <th>Saldo</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table></div
+></template>

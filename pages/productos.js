@@ -1,3 +1,4 @@
+import { iniciarCategorias } from "../components/categorias.js";
 export function iniciarProductos(datos = {}) {
   const ejemplos = [
     ["Consultoría", 8000, null, null],
@@ -45,9 +46,21 @@ export function iniciarProductos(datos = {}) {
       ? "No aplica"
       : p.stock === 0
         ? "Agotado"
-        : p.stock <= p.minimo
-          ? "Stock bajo"
-          : "Disponible";
+        : p.stock === p.minimo
+          ? "En el mínimo"
+          : p.stock < p.minimo
+            ? "Stock bajo"
+            : "Disponible";
+  const cargarCategorias = iniciarCategorias(
+    campos.categoria,
+    $("dialogo-categorias"),
+    () => campos.tipo.value,
+    $("categorias-articulo"),
+    (anterior, nuevo) =>
+      registros
+        .filter((p) => p.tipo === campos.tipo.value && p.categoria === anterior)
+        .forEach((p) => (p.categoria = nuevo)),
+  );
   let seleccionado;
   function vista(id) {
     ["listado-articulos", "editor-articulo", "ficha-articulo"].forEach(
@@ -99,9 +112,18 @@ export function iniciarProductos(datos = {}) {
         p.tipo,
         moneda(p.costo),
         moneda(p.precio),
+        p.minimo ?? "—",
         p.stock ?? "—",
         p.estado + (p.stock == null ? "" : " · " + estadoStock(p)),
       ].forEach((v) => (fila.insertCell().textContent = v));
+      fila.cells[6].className =
+        p.stock == null
+          ? "stock-na"
+          : p.stock === 0 || p.stock < p.minimo
+            ? "stock-bajo"
+            : p.stock === p.minimo
+              ? "stock-minimo"
+              : "stock-ok";
       const acciones = fila.insertCell();
       [
         ["Ver ficha", () => ficha(p)],
@@ -117,7 +139,7 @@ export function iniciarProductos(datos = {}) {
     });
     if (!lista.length) {
       const c = cuerpo.insertRow().insertCell();
-      c.colSpan = 8;
+      c.colSpan = 9;
       c.className = "sin-registros";
       c.textContent = registros.length
         ? "No hay resultados."
@@ -130,18 +152,7 @@ export function iniciarProductos(datos = {}) {
   }
   function actualizarTipo() {
     const fisico = campos.tipo.value === "Producto";
-    opciones(
-      campos.categoria,
-      fisico
-        ? [
-            "Materiales de oficina",
-            "Tecnología",
-            "Mercancías",
-            "Alimentos y bebidas",
-            "Otros",
-          ]
-        : ["Consultoría", "Mantenimiento", "Servicios profesionales", "Otros"],
-    );
+    cargarCategorias();
     opciones(
       campos.unidad,
       fisico
@@ -246,11 +257,67 @@ export function iniciarProductos(datos = {}) {
           p.stock != null && p.costo != null ? moneda(p.stock * p.costo) : "—",
         ],
       ].forEach(([e, v]) => detalle(c, e, v));
+    else if (tab === "historial") mostrarHistorial(c, p);
     else
       c.textContent =
         tab === "proveedores"
           ? "Asociaciones de proveedores pendientes de integración."
           : "Historial de movimientos pendiente de integración.";
+  }
+  function mostrarHistorial(c, p) {
+    const inventario = p.tipo === "Producto" && p.stock != null;
+    const plantilla = $("plantilla-historial").content.cloneNode(true);
+    c.append(plantilla);
+    const titulo = c.querySelector("h3");
+    titulo.textContent = inventario
+      ? "Historial de inventario"
+      : "Historial de operaciones";
+    const filtro = c.querySelector("select");
+    (inventario
+      ? ["Entrada", "Salida", "Ajuste", "Devolución"]
+      : ["Venta", "Compra"]
+    ).forEach((t) => filtro.add(new Option(t, t)));
+    c.querySelector("th:last-child").textContent = inventario
+      ? "Saldo"
+      : "Importe";
+    const filas =
+      p.sku === "PRO-004"
+        ? [
+            ["2026-11-20", "Entrada", "COM-0012", 100, 100],
+            ["2026-11-22", "Salida", "FAC-0021", -15, 85],
+            ["2026-11-24", "Entrada", "COM-0015", 50, 135],
+            ["2026-11-28", "Salida", "FAC-0032", -15, 120],
+          ]
+        : p.sku === "SER-001"
+          ? [
+              ["2026-11-21", "Venta", "FAC-0020", 1, 15000],
+              ["2026-11-25", "Venta", "FAC-0028", 2, 30000],
+            ]
+          : [];
+    const [desde, hasta] = c.querySelectorAll("input[type=date]");
+    function render() {
+      const cuerpo = c.querySelector("tbody");
+      cuerpo.replaceChildren();
+      const encontrados = filas.filter(
+        (r) =>
+          (!filtro.value || r[1] === filtro.value) &&
+          (!desde.value || r[0] >= desde.value) &&
+          (!hasta.value || r[0] <= hasta.value),
+      );
+      encontrados.forEach((r) => {
+        const fila = cuerpo.insertRow();
+        [r[0], r[1], r[2], r[3], inventario ? r[4] : moneda(r[4])].forEach(
+          (v) => (fila.insertCell().textContent = v),
+        );
+      });
+      if (!encontrados.length) {
+        const celda = cuerpo.insertRow().insertCell();
+        celda.colSpan = 5;
+        celda.textContent = "No hay movimientos para mostrar.";
+      }
+    }
+    [desde, hasta, filtro].forEach((e) => e.addEventListener("change", render));
+    render();
   }
   $("buscar-articulo").addEventListener("input", tabla);
   ["tipo-articulo", "stock-articulo"].forEach((id) =>

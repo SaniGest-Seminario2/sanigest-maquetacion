@@ -1,3 +1,4 @@
+import { iniciarCategorias } from "../components/categorias.js";
 // Interacciones visuales del formulario. No guarda datos todavía.
 export function iniciarProveedores(datos = {}) {
   const editor = document.querySelector("#editor-proveedor");
@@ -75,16 +76,131 @@ export function iniciarProveedores(datos = {}) {
     if (!credito) formulario.elements.plazo.value = "";
   }
 
-  nuevo.addEventListener("click", () => {
+  const cargarCategorias = iniciarCategorias(
+    formulario.elements.categoria,
+    document.querySelector("#dialogo-categorias"),
+    () => "proveedor",
+    document.querySelector("#categorias-proveedor"),
+    (anterior, nuevo) =>
+      registros
+        .filter((p) => p.categoria === anterior)
+        .forEach((p) => (p.categoria = nuevo)),
+  );
+  const registros = (datos.proveedores?.rows || []).map((r) => ({
+    nombre: r[0],
+    contacto: r[1],
+    telefono: r[2],
+    balance: r[3],
+    estado: "Activo",
+  }));
+  const ficha = document.querySelector("#ficha-proveedor");
+  const buscar = document.querySelector("#table-search");
+  const filtro = document.querySelector("#table-filter");
+  filtro.add(new Option("Activo", "Activo"));
+  filtro.add(new Option("Inactivo", "Inactivo"));
+  let seleccionado;
+  function volver() {
+    editor.hidden = ficha.hidden = true;
+    listado.hidden = nuevo.hidden = false;
+    tabla();
+  }
+  function tabla() {
+    const cuerpo = document.querySelector("#table-body");
+    cuerpo.replaceChildren();
+    const lista = registros.filter(
+      (p) =>
+        (!filtro.value || p.estado === filtro.value) &&
+        [p.nombre, p.contacto, p.telefono, p.categoria].some((v) =>
+          String(v || "")
+            .toLowerCase()
+            .includes(buscar.value.toLowerCase()),
+        ),
+    );
+    lista.forEach((p) => {
+      const fila = cuerpo.insertRow();
+      [p.nombre, p.contacto, p.telefono, p.balance].forEach(
+        (v) => (fila.insertCell().textContent = v || "—"),
+      );
+      const acciones = fila.insertCell();
+      [
+        ["Ver ficha", () => verFicha(p)],
+        ["Editar", () => abrir(p)],
+      ].forEach(([texto, fn]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-secondary";
+        b.textContent = texto;
+        b.onclick = fn;
+        acciones.append(b);
+      });
+    });
+    if (!lista.length) {
+      const c = cuerpo.insertRow().insertCell();
+      c.colSpan = 5;
+      c.textContent = "No hay proveedores para mostrar.";
+    }
+    document.querySelector("#row-count").textContent = lista.length;
+    document.querySelector("#origen-datos").textContent =
+      "Datos de demostración";
+  }
+  function verFicha(p) {
+    listado.hidden = nuevo.hidden = editor.hidden = true;
+    ficha.hidden = false;
+    const c = document.querySelector("#datos-proveedor");
+    c.replaceChildren();
+    [
+      ["Nombre", p.nombre],
+      ["RNC o cédula", p.identificacion],
+      ["Contacto", p.contacto],
+      ["Teléfono", p.telefono],
+      ["Correo", p.correo],
+      ["Dirección", p.direccion],
+      ["Categoría", p.categoria],
+      ["Condición de pago", p.condicion],
+      ["Estado", p.estado],
+      ["Balance pendiente", p.balance],
+    ].forEach(([e, v]) => {
+      const d = document.createElement("div");
+      const t = document.createElement("strong");
+      t.textContent = e;
+      const valor = document.createElement("p");
+      valor.textContent = v || "No registrado";
+      d.append(t, valor);
+      c.append(d);
+    });
+  }
+  function abrir(p) {
+    seleccionado = p;
+    document.querySelector("#titulo-proveedor").textContent = p
+      ? "Editar proveedor"
+      : "Nuevo proveedor";
     formulario.reset();
+    cargarCategorias("");
+    if (p)
+      Object.entries(p).forEach(([k, v]) => {
+        if (formulario.elements[k]) formulario.elements[k].value = v;
+      });
     suministros.replaceChildren();
+    (p?.suministros || []).forEach((a) => {
+      agregarSuministro();
+      const fila = suministros.lastElementChild;
+      fila.querySelector("select").value = a.id;
+      fila.querySelector(".codigo-suministro").value = a.codigo;
+      fila.querySelector(".costo-suministro").value = a.costo;
+      actualizarCatalogo();
+    });
     actualizarPlazo();
     actualizarCatalogo();
     listado.hidden = true;
     nuevo.hidden = true;
     editor.hidden = false;
     formulario.elements.nombre.focus();
-  });
+  }
+  nuevo.addEventListener("click", () => abrir());
+  buscar.addEventListener("input", tabla);
+  filtro.addEventListener("change", tabla);
+  document.querySelector("#volver-proveedor").onclick = volver;
+  tabla();
   document
     .querySelector("#cancelar-proveedor")
     .addEventListener("click", () => {
@@ -110,10 +226,21 @@ export function iniciarProveedores(datos = {}) {
   formulario.elements.condicion.addEventListener("change", actualizarPlazo);
   formulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
+    const registro = {
+      ...Object.fromEntries(new FormData(formulario)),
+      balance: seleccionado?.balance || "RD$ 0.00",
+      suministros: [...suministros.children].map((f) => ({
+        id: f.querySelector("select").value,
+        codigo: f.querySelector(".codigo-suministro").value,
+        costo: f.querySelector(".costo-suministro").value,
+      })),
+    };
+    if (seleccionado) Object.assign(seleccionado, registro);
+    else registros.push(registro);
+    volver();
     document.dispatchEvent(
       new CustomEvent("sanigest:mensaje", {
-        detail:
-          "Formulario listo. Guardado pendiente de integración con el backend.",
+        detail: "Cambios de demostración guardados temporalmente.",
       }),
     );
   });

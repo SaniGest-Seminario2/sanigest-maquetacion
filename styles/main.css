@@ -1093,3 +1093,51 @@ tr[hidden] {
     display: none;
   }
 }
+
+/* Existencias y administración de categorías */
+.stock-ok {
+  color: #18734a;
+  font-weight: 700;
+}
+.stock-bajo {
+  color: #b42318;
+  font-weight: 700;
+}
+.stock-minimo {
+  color: #946200;
+  font-weight: 700;
+}
+.stock-na {
+  color: #64748b;
+}
+.categoria-dialogo {
+  width: min(480px, 92vw);
+  max-height: 85vh;
+  overflow: auto;
+  padding: 24px;
+}
+.categoria-dialogo::backdrop {
+  background: #102a4280;
+}
+.categoria-dialogo form {
+  display: grid;
+  gap: 12px;
+}
+.lista-categorias {
+  max-height: 200px;
+  overflow: auto;
+}
+.categoria-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+}
+.aviso-categoria {
+  color: #b42318;
+}
+#categorias-articulo,
+#categorias-proveedor {
+  margin-top: 8px;
+}
